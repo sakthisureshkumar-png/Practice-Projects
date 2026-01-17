@@ -1,0 +1,117 @@
+<html>
+<head>
+    <title>Simple Table Manager</title>
+    <style>
+        body{
+           font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box{
+           background:white;
+           padding:20px;
+           border-radius:10px;
+           box-shadow: 0 10px 20px rgba(0,0,0,0.2); 
+        }
+        table{
+            border-collapse:collapse;
+            margin-top:15px;
+            width:100%;
+        }
+        th,td{
+            border: 1px solid #ccc;
+            padding:8px;
+            text-align:center;
+        }
+          button {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #6366f1;
+            color: white;
+        }
+
+        button:hover {
+            background: #4f46e5;
+        }
+
+        .delete {
+            background: #ef4444;
+        }
+
+        .delete:hover {
+            background: #dc2626;
+        }
+        </style>
+        </head>
+        <body>
+        <div class="box">
+            <h3>Add Item</h3>
+            <input type="text" id="item" placeholder="Item Name">
+            <button onclick="addItem()">Add</button>
+            <table>
+                <tr>
+                    <th>S.No</th>
+                    <th>Item Name</th>
+                    <th>Count</th>
+                    <th>Action</th>
+                </tr>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+<script>
+let s_no = 0;
+let items = [];
+
+function addItem() {
+    let name = document.getElementById("item").value;
+
+    if (name === "") {
+        alert("Enter item name");
+        return;
+    }
+
+    // check if item already exists
+    for (let i = 0; i < items.length; i++) {
+        if (items[i].name === name) {
+            items[i].count++;
+
+            // update table count visually
+            document.getElementById("count-" + i).innerText = items[i].count;
+            document.getElementById("item").value = "";
+            return;
+        }
+    }
+
+    // new item
+    let item = {
+        name: name,
+        count: 1
+    };
+
+    items.push(item);
+    s_no++;
+
+    let body = document.getElementById("tableBody");
+
+    body.innerHTML +=
+        "<tr>" +
+            "<td>" + s_no + "</td>" +
+            "<td>" + item.name + "</td>" +
+            "<td id='count-" + (items.length - 1) + "'>" + item.count + "</td>" +
+            "<td><button class='delete' onclick='deleteRow(this)'>Delete</button></td>" +
+        "</tr>";
+
+    document.getElementById("item").value = "";
+}
+
+function deleteRow(button) {
+    button.parentElement.parentElement.remove();
+}
+</script>
+</body>
+</html>

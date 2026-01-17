@@ -1,0 +1,54 @@
+<html>
+<head>
+    <title>Student Score Dashboard</title>
+</head>
+<body>
+    <form onsubmit="addStudent(event)">
+        <label>Enter Student Name: </label>
+        <input type="text" id="name" placeholder="Your Name"><br>
+        <label>Enter Score(0-100): </label>
+        <input type="number" id="score" placeholder="(0-100)"><br>
+        <button type ="submit">Add Student</button>
+    </form>
+    <table border = "1" cellpadding="10">
+        <tr>
+            <th>Student Name</th>
+            <th>Score</th>
+            <th>Grade</th>
+            <th>Action</th>
+            </tr>
+            <tbody id="tableBody"></tbody>
+    </table>
+    <script>
+        var students= [];
+        function addStudent(){
+            event.preventDefault();
+            let name=document.getElementById("name").value;
+            let score=Number(document.getElementById("score").value);
+            let grade;
+            if(score >= 90) grade="A";
+            else if(score>=75) grade = "B";
+            else if(score >=50) grade="C";
+            else grade = "F";
+            let student = {
+                name:name,
+                score:score,
+                grade:grade
+            };
+            localStorage.setItem("studentData",JSON.stringify(student));
+            let data= JSON.parse(localStorage.getItem("studentData"));
+            students.push(data);
+            let body = document.getElementById("tableBody");
+            body.innerHTML +="<tr><td>"+data.name+"</td><td>"+data.score+"</td><td>"+data.grade+"</td><td><button onclick = 'deleteStudent(this)'>DELETE</button></td></tr>";
+            document.getElementById("name").value = "";
+            document.getElementById("score").value = "";
+        }
+        function deleteStudent(button){
+           const row = button.parentElement.parentElement;
+           row.remove();
+
+
+        }
+
+    </script>
+</body>

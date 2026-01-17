@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Countdown Timer</title>
+</head>
+
+<body>
+  <h2>Countdown Stopwatch</h2>
+
+  <label>Enter time (seconds): </label>
+  <input type="number" id="timeInput">
+
+  <button onclick="startTimer()">Start</button>
+  <button onclick="stopTimer()">Stop</button>
+
+  <h3 id="display">0</h3>
+
+  <script>
+    let remaining = 0;
+    let timerId = null;
+
+    function updateTimer() {
+      document.getElementById("display").innerText = remaining;
+      if (remaining <= 0) {
+        timerId = null;
+        return;
+      }
+      remaining--;
+      timerId = setTimeout(updateTimer, 1000);
+    }
+
+    function startTimer() {
+      const value = parseInt(document.getElementById("timeInput").value);
+
+      if (isNaN(value) || value <= 0) {
+        alert("Enter a valid number!");
+        return;
+      }
+
+      remaining = value;
+      updateTimer();
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearTimeout(timerId);
+        timerId = null;
+      }
+    }
+  </script>
+</body>
+</html>

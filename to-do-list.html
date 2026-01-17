@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+
+        .todo {
+            width: 300px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 70%;
+            padding: 6px;
+        }
+
+        button {
+            padding: 6px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        li {
+            background: #eee;
+            padding: 6px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            border-radius: 5px;
+        }
+
+        .done {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<div class="todo">
+    <h2>To-Do List</h2>
+
+    <input type="text" id="task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="list"></ul>
+</div>
+
+<script>
+function addTask() {
+    var taskInput = document.getElementById("task");
+    var text = taskInput.value;
+
+    if (text === "") {
+        return;
+    }
+
+    var li = document.createElement("li");
+
+    var span = document.createElement("span");
+    span.innerHTML = text;
+    span.onclick = function () {
+        toggleDone(this);
+    };
+
+    var btn = document.createElement("button");
+    btn.innerHTML = "X";
+    btn.onclick = function () {
+        removeTask(this);
+    };
+
+    li.appendChild(span);
+    li.appendChild(btn);
+
+    document.getElementById("list").appendChild(li);
+    taskInput.value = "";
+}
+
+function removeTask(btn) {
+    btn.parentNode.remove();
+}
+
+function toggleDone(task) {
+    task.className = task.className === "done" ? "" : "done";
+}
+</script>
+
+</body>
+</html>

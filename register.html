@@ -1,0 +1,23 @@
+<html>
+<head>
+    <title>Register Student</title>
+</head>
+<body>
+    <h2>Add Student</h2>
+    <input type="text" placeholder="Enter Name" id="studentName">
+    <button onclick="addStudent()">Add</button>
+<script>
+    function addStudent(){
+    var name= document.getElementById("studentName").value;
+    if(name=== " ")return;
+    parents.students.push({
+        name:name,
+        total:0,
+        count:0
+    });
+    alert("Student added");
+    document.getElementById("studentName").value= " ";
+}
+</script>
+</body>
+</html>

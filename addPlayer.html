@@ -1,0 +1,36 @@
+<html>
+<h2>Add player</h2>
+<form onsubmit="addPlayer()">
+    <label for="player">Name</label>
+    <input type="text" id="name"><br>
+    <label for="player">Score</label>
+    <input type="number" id="score"><br>
+</form>
+<script>
+    function addPlayer(){
+        let name = document.getElementById("name").value;
+        let score=Number(document.getElementById("score"));
+        let found = false;
+        for(let i=0;i<parent.players.length;i++){
+            if(parent.players[i].name === name){
+            parent.playerrs[i].score+=score;
+            parent.players[i].games +=1;
+            found =true;
+            break;
+        }
+    }
+      if (!found) {
+    let player = {
+      name: name,
+      score: score,
+      games: 1
+    };
+    parent.players.push(player);
+  }
+        localStorage.setItem("players",JSON.stringify(players));
+        alert("Player added");
+        document.getElementById("name").value = "";
+        document.getElementById("score").value = "";
+    }
+</script>
+</html>

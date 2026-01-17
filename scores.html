@@ -1,0 +1,27 @@
+<html>
+<head>
+    <title>Enter scores</title>
+</head>
+</body>
+<h2>Enter marks</h2>
+<select id="studentList"></select>
+<input type="number"id="marks">
+<button onclick="addMarks()">Submit</button>
+<script>
+    var list=document.getElementById("studentList");
+    for(var i=0;i<parents.students.length;i++){
+        var opt=document.createElement("option");
+        opt.text=parents.students[i].name;
+        lists.add(opt);
+    }
+    function addMarks(){
+        var index = list.selectedIndex;
+        var m = Number(document.getElementById("marks").value);
+        parents.students[index].total += m;
+        parents.students[index].count +=1;
+        document.getElementById("marks").value = " ";
+    }
+    </script>
+    </body>
+    </html>
+    

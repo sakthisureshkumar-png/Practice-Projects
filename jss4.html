@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1 onmouseover="aaa()" onmouseleave="abc()">
+  <p>A</p><p>B</p><p>C</p><p>D</p><p>E</p>
+</h1>
+
+<div onmouseover="remo(event)">
+  <p>A</p><p>B</p><p>C</p><p>D</p><p>E</p>
+</div>
+
+<p id="box">Hover me</p>
+
+<h2 id="title">TO SHOW TWO FUNCTIONS WORKING</h2>
+
+<script>
+  var a = document.querySelector("h1");
+  var b = a.children[0].textContent;
+
+  function aaa() {
+    a.children[0].textContent = "X";
+  }
+
+  function abc() {
+    a.children[0].textContent = b;
+  }
+
+  function remo(event) {
+    const parent = event.currentTarget;
+    if (parent.children.length >= 2) {
+      parent.children[parent.children.length - 2].remove();
+    }
+  }
+
+  const h2 = document.getElementById("title");
+
+  function changecolor() {
+    h2.style.backgroundColor = "blue";
+  }
+
+  h2.addEventListener("mouseover", changecolor);
+
+  const box = document.getElementById("box");
+
+  function mouseEnter() {
+    box.style.color = "red";
+    box.innerText = "Mouse entered";
+  }
+
+  function mouseLeave() {
+    box.style.color = "black";
+    box.innerText = "Hover me";
+  }
+
+  box.addEventListener("mouseenter", mouseEnter);
+  box.addEventListener("mouseleave", mouseLeave);
+  function add(a,b,fn){
+    var sum=a+b;
+    fn(sum)
+  }
+  function show(sum){
+    console.log(sum)
+  }
+  add(2,3,show)
+</script>
+
+</body>
+</html>

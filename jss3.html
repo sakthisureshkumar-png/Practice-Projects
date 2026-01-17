@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<div id="parent">
+  <p>Child 1</p>
+  <p>Child 2</p>
+  <p>Child 3</p>
+  <p>Child 4</p>
+  <p>Child 5</p>
+</div>
+
+<script>
+  const parent = document.getElementById("parent");
+  const children = parent.querySelectorAll("p");
+
+  children.forEach(child => {
+    child.onmouseenter = () => {
+      const items = parent.querySelectorAll("p");
+
+      if (items.length >= 2) {
+        const lastButOne = items[items.length - 2];
+        lastButOne.remove();
+      }
+    };
+  });
+</script>
+
+</body>
+</html>

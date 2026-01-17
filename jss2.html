@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+<button id="A" onclick ="print(A)">A</button>
+<button id="B" onclick ="print(B)">B</button>
+<button id="C" onclick ="print(C)">C</button>
+<p>ABCD</p>
+<input type = "number"></input>
+<p id="p2">efgh</p>
+
+<script>
+ function print(){
+console.log(event.target)
+ }
+ 
+  var p = document.querySelector("#p2")
+  var a = document.createElement("input")
+  p.insertAdjacentElement("beforeEnd",a)
+  a.style.color = "blue"
+</script>
+
+</body>
+</html>

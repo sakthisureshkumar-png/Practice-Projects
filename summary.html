@@ -1,0 +1,37 @@
+<html>
+<head>
+<title>Summary</title>
+</head>
+<body>
+    <h2>Student Summary</h2>
+    <button onclixk="sortData()">Sort By Total Marks</button>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Total</th>
+            <th>Entries</th>
+        </tr>
+        <tbody id="tableBody"></tbody>
+    </table>
+    <script>
+        function display(){
+            var body = document.getElementById("tableBody");
+            body.innerHTML = " ";
+            for(var i=0;i<parents.students.length;i++){
+                body.innerHTML +=
+                "<tr><td>"+parent.students[i].name+
+                "</td><td>"+parent.students[i].total+
+                "</td><td>"+parent.students[i].count+
+                "</td></tr>";
+            }
+        }
+        function sortData(){
+            parent.students.sort(function(a,b){
+                return b.total-a.total;
+            });
+            display();
+        }
+        display();
+        </script>
+        </body>
+        </html>

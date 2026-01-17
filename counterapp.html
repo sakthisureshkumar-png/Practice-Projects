@@ -1,0 +1,55 @@
+<html>
+<head>
+    <title>Counter App</title>
+<style>
+    .card{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:yellow;
+        border-radius:15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    button{
+        height:20 0px;
+        width:100px;
+        justify-content:center;
+        align-items:center;
+        background:pink;
+        border-radius:5px;
+    }
+    button:hover{
+        background:plum;
+    }
+    .card:hover{
+        transform:scale(1.5);
+    }
+</style>
+</head>
+<body>
+    <div class = "card">
+        <label>NUMBER:</label>
+        <textarea id="num">0</textarea><br>
+        <button onclick="increment()">INCREMENT</button>
+        <button onclick="decrement()">DECREMENT</button>
+        <button onclick="reset()">RESET</button>
+    </div>
+    <script>
+        var val;
+        function increment(){
+            val=Number(document.getElementById("num").value);
+            val++;
+            document.getElementById("num").value = val;
+        }
+         function decrement(){
+            val=Number(document.getElementById("num").value);
+            val--;
+            document.getElementById("num").value = val;
+        }
+            function reset(){
+            val=Number(document.getElementById("num").value);
+            document.getElementById("num").value = 0;
+        }
+</script>
+</body>
+</html>

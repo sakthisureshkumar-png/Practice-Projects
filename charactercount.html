@@ -1,0 +1,43 @@
+<html>
+<head>
+    <title>PRACTICE</title>
+<style>
+    .card{
+        align-items:center;
+        justify-content:center;
+        background:palevioletred;
+        border-radius:15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    #text{
+        width:200px;
+        height:50px;
+        transition:0.5s;
+    }
+    .card:hover{
+        background:lightskyblue;
+    }
+</style>
+</head>
+<body>
+    <div class="card">
+    <label style="color:aquamarine;font-size:20px;">WE ARE GOING TO TYPE TEXT HERE:</label>
+    <textarea id="text" placeholder="Enter the text here." oninput="countChars()"></textarea>
+    <p id="value">Characters typed: 0<p>
+    </div>
+    <script>
+        function countChars(){
+            let text = document.getElementById("text").value;
+            let length = text.length;
+            let count = document.getElementById("value");
+            count.innerText = "Characters typed: "+length;
+            if(length >100){
+                count.style.color = "red";
+                alert("Charcter count must be less than 100");
+            }else{
+                count.style.color = "green";
+            }
+        }
+</script>
+</body>
+</html>

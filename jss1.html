@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<p id="counter" onclick="change()">Count: 0</p>
+
+<div id="box"></div>
+
+<script>
+  let count = 0;
+
+  let input = document.createElement("input");
+  input.type = "number";
+  input.value = count;
+
+  document.getElementById("box").appendChild(input);
+
+  function change() {
+    count++;
+    document.getElementById("counter").innerText = "Count: " + count;
+    input.value = count;
+  }
+
+  input.oninput = function () {
+    count = input.value;
+    document.getElementById("counter").innerText = "Count: " + count;
+  };
+</script>
+
+</body>
+</html>

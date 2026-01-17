@@ -1,0 +1,74 @@
+<html>
+<head>
+    <title>Carousel</title>
+    <style>
+        body{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background-color: bisque;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+        .carousel{
+            width:400px;
+            position:relative;
+            border-radius:10px;
+        }
+        .slides{
+            display:flex;
+            transition:transform 0.5s ease;
+        }
+        .slides img{
+            width:400px;
+            height:250px;
+            object-fit:cover;
+        }
+        button{
+            position:absolute;
+            top:50%;
+            transform:translateY(-50%);
+            background:rgba(0,0,0,0.6);
+            color:white;
+            border:none;
+            font-size:18px;
+            padding:10px;
+            cursor:pointer;
+        }
+        .prev{
+            left:10px;
+        }
+        .next{
+            right:10px;
+        }
+        </style>
+        </head>
+    <body>
+    <div class = "carousel">
+         <div class="slides" id="slides">
+         <img src="https://picsum.photos/id/1015/400/250">
+         <img src="https://picsum.photos/id/1016/400/250">
+         <img src="https://picsum.photos/id/1018/400/250">
+         </div>
+         <button class = "prev" onclick="prevSlide()">❮</button>
+         <button class= "next" onclick ="nextSlide()">❯</button>
+        </div>
+        <script>
+            let index = 0;
+            function showSlide(){  document.getElementById("slides").style.transform =
+            `translateX(${-index * 400}px)`;
+
+            }
+            function nextSlide(){
+                index++;
+                if(index > 2) index = 0;
+                showSlide;
+                }
+            function prevSlide(){
+                index--;
+                if(index<0) index=2;
+                showSlide();
+            }
+            </script>
+            </body>
+            </html>

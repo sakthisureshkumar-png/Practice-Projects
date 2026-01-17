@@ -1,0 +1,25 @@
+<html>
+<body>
+    <h2>Score Board</h2>
+    <table border="1" cell-padding="8">
+        <tr>
+            <th>Player Name</th>
+            <th>Score</th>
+            <th>Number of games</th>
+        </tr>
+    <tbody id="tableBody"></tbody>
+    </table>
+    <script>
+        let players= parent.players;
+        players.sort((a,b) => b.score-a.score);
+        let body = document.getElementById("body")
+        players.forEach(p=>{
+        `<tr>
+      <td>${p.name}</td>
+      <td>${p.score}</td>
+      <td>${p.games}</td>
+    </tr>`;
+});
+    </script>
+    </body>
+    </html>

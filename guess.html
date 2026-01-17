@@ -1,0 +1,30 @@
+<html>
+<head>
+    <title>GUESS THE NUMBER </title>
+    </head>
+    <body>
+        <h2 style="text-align:center">GUESS THE NUMBER (1 TO 10) </h2>
+        <input type = "number" id="guess">
+        <button onclick = "checkGuess()">Guess</button>
+        <p id="result"></p>
+        <script>
+            var secretNumber = Math.floor(Math.random() * 10)+1;
+            function checkGuess(){
+                var userGuess = document.getElementById("guess").value;
+                var result = document.getElementById("result");
+                if(userGuess === " "){
+                    result.innerHTML = "Please enter a number!";
+                }
+                else if(userGuess < secretNumber){
+                    result.innerHTML = "Too Low! Try again."
+                }
+                else if(userGuess > secretNumber){
+                    result.innerHTML = "Too High! Try again."}
+                 else {
+                    result.innerHTML = "Perfect!!!"
+            }
+            document.getElementById("guess").value = "";
+        }
+        </script>
+        </body>
+        </html>
